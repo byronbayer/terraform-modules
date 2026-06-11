@@ -15,14 +15,6 @@ module "naming" {
   suffix  = var.naming_suffix != null ? var.naming_suffix : []
 }
 
-# Second naming module for Key Vault-related resources, using the Key Vault name as prefix
-module "naming_kv" {
-  source  = "Azure/naming/azurerm"
-  version = ">= 0.4.2"
-  prefix  = var.naming_prefix != null ? [module.naming.key_vault.name] : []
-  suffix  = var.naming_suffix != null ? [module.naming.key_vault.name] : []
-}
-
 resource "azurerm_key_vault" "this" {
   name                     = module.naming.key_vault.name
   location                 = var.location
